@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Humboldt trail runner</title>
+<meta name="claude:search" content="A first-person running simulator. Pick a real trail in Humboldt County, set a pace, and run it in real time, fast or at hyper speed, with real elevation and terrain. Shows Google Street View where a Maps key is added. A virtual run, treadmill companion or trail preview, styled like a brown park trailhead sign.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run real Humboldt County trails from your screen, in real time, fast, or at hyper speed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="picking">
+<main id="stage" aria-label="View from the trail">
+  <canvas id="gl"></canvas>
+  <div class="pano" id="panoA"></div><div class="pano" id="panoB"></div>
+  <div id="drag"></div>
+  <div id="top">
+    <button id="back">Trails</button>
+    <p id="source" role="status"></p>
+    <button id="sound" aria-pressed="false">Sound off</button>
+  </div>
+  <div id="finish" hidden>
+    <h2>Finished</h2><p id="finishText"></p>
+    <button id="again" class="go">Run it again</button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+</main>
+
+<aside id="sign">
+  <header><h1>Humboldt trail runner</h1></header>
+  <div id="scroll">
+    <svg id="map" role="img" aria-label="Map of Humboldt County with the trails marked"></svg>
+    <div id="list" role="radiogroup" aria-label="Trails"></div>
+  </div>
+  <footer>
+    <button id="svOpen">Add Google Street View</button>
+    <button id="start" class="go" disabled>Start running</button>
+  </footer>
+  <p id="credit">Trails © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps. Land cover: ESA WorldCover. Not for navigation.</p>
+</aside>
+
+<section id="dash" aria-label="Run controls">
+  <div id="where"><strong id="trailName"></strong><svg id="mini" aria-hidden="true"></svg></div>
+  <dl>
+    <div><dt>Distance</dt><dd id="dist"></dd></div>
+    <div><dt>Run time</dt><dd id="time"></dd></div>
+    <div><dt>Pace now</dt><dd id="now"></dd></div>
+    <div><dt>Elevation</dt><dd id="elev"></dd></div>
+    <div><dt>Grade</dt><dd id="grade"></dd></div>
+  </dl>
+  <div id="profile"><svg id="prof" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position on the trail"></div>
+  <div id="controls">
+    <button id="play" class="go">Pause</button>
+    <div id="speeds" role="group" aria-label="Speed">
+      <button data-x="1">Real time</button><button data-x="10">Fast 10×</button><button data-x="60">Hyper 60×</button>
+    </div>
+    <label id="paceBox"><span>Pace <output id="paceOut"></output></span><input id="pace" type="range" min="240" max="1080" step="15"></label>
+    <label class="check"><input id="hills" type="checkbox" checked>Hills change pace</label>
+    <button id="units">Use km</button>
+  </div>
+</section>
+
+<dialog id="svDialog" aria-labelledby="svTitle">
+  <form method="dialog">
+    <h2 id="svTitle">Google Street View</h2>
+    <p>Street View needs a Google Maps Platform key with the <b>Maps JavaScript API</b> turned on. Google bills usage above its free allowance to the key’s owner.</p>
+    <label for="svKey">Maps key</label>
+    <input id="svKey" type="password" autocomplete="off" spellcheck="false">
+    <p>The key is saved in this browser and sent only to Google. Where a trail has no Street View photos, you’ll see the drawn trail instead.</p>
+    <p id="svError" role="alert"></p>
+    <div class="row"><button id="svRemove" type="button">Remove key</button><button value="cancel">Cancel</button><button id="svSave" class="go" type="button">Turn on</button></div>
+  </form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
